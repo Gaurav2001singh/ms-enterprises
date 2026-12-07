@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M S Enterprises | Garment Machinery &amp; T-Shirt Printing Machines</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- Full-Screen Welcome Entry Overlay -->
+  <div class="welcome-overlay" id="welcomeOverlay">
+    <div class="welcome-grid-bg"></div>
+    <div class="welcome-card">
+      <div class="welcome-brand">
+        <img src="images/msFusingLogo.png" alt="MS Logo" />
+        <span>Enterprises</span>
+      </div>
+
+      <span class="welcome-eyebrow">WELCOME TO OUR OFFICE &nbsp;/&nbsp; MUMBAI, INDIA</span>
+
+      <h1>Inside the heart of MS Enterprises.<br />Our workspace is your success.</h1>
+
+      <p class="welcome-desc">
+        A dedicated team and factory-level precision, engineering quality heat presses, fusing machines, and pneumatic embossing solutions.
+      </p>
+
+      <div class="welcome-meta">
+        <span class="meta-pill">ESTD 2025</span>
+        <span class="meta-pill"><span class="star-gold">&#9733;</span> GST verified</span>
+      </div>
+
+      <div class="welcome-cta-wrap">
+        <button type="button" class="btn-primary welcome-enter-btn" id="enterSiteBtn">
+          Enter Website &nbsp;&#8594;
+        </button>
+        <span class="welcome-subnote">13 <span class="star-gold">Active</span> machines available</span>
+      </div>
+    </div>
+  </div>
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <img src="images/msFusingLogo.png" alt="MS Logo" />
+        <span>Enterprises</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#machines">Machines</a>
+        <a href="#about">About &amp; Fact Sheet</a>
+        <a href="#why-us">Why Us</a>
+        <a href="#buying-guide">Buying Guide</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="#inquiries" class="btn-primary nav-cta">Request a quote</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="eyebrow light">GARMENT MACHINERY MANUFACTURER &nbsp;/&nbsp; MUMBAI, INDIA</span>
+        <h1>Machines for<br />T-shirt production.</h1>
+        <p class="hero-subtext">
+          Industrial heat presses, jumbo fusing machines, and pneumatic embossing equipment engineered for garment
+          printing and textile finishing.
+        </p>
+        <div class="hero-actions">
+          <a href="#machines" class="btn-primary">Explore machines</a>
+          <a href="#about" class="btn-outline-dark">Company profile</a>
+        </div>
+        <div class="trust-strip">
+          <span><span class="star-gold">&#9733;</span> 5.0 Rated Manufacturer</span>
+          <span>&bull;</span>
+          <span>GST Verified: 27IWMPS7041K1ZO</span>
+          <span>&bull;</span>
+          <span>Pan-India Road Dispatch</span>
+        </div>
+      </div>
+
+      <div class="hero-media">
+        <div class="hero-image-card">
+          <img id="heroShowcaseImg" src="images/sliding-press.png" alt="Garment Heat Press" />
+          <div class="hero-image-badge">
+            <span>01 / GARMENT HEAT PRESS</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Garment Applications Bar -->
+    <div class="applications-bar" id="applications">
+      <div class="container apps-grid">
+        <span class="apps-label">GARMENT APPLICATIONS</span>
+        <div class="apps-items">
+          <button class="app-link" data-filter="T-Shirt Heat Press">Heat transfer</button>
+          <button class="app-link" data-filter="Sublimation Heat Press">Sublimation</button>
+          <button class="app-link" data-filter="Jumbo Fusing Machine">Fabric fusing</button>
+          <button class="app-link" data-filter="T-Shirt Embossing">Textile embossing</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 / Machine Range (Interactive 3D Carousel + SQL Database) -->
+  <section class="section-light" id="machines">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow dark">01 / MACHINE RANGE</span>
+          <h2>Explore our garment machines.</h2>
+        </div>
+        <p class="section-desc">
+          Find equipment for printing, bonding, and adding texture to garments.
+        </p>
+      </div>
+
+      <!-- Category Filter Bar -->
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-btn active" data-category="All">All Machines</button>
+        <button class="filter-btn" data-category="Sublimation Heat Press">Sublimation</button>
+        <button class="filter-btn" data-category="T-Shirt Heat Press">T-Shirt Press</button>
+        <button class="filter-btn" data-category="Jumbo Fusing Machine">Jumbo Fusing</button>
+        <button class="filter-btn" data-category="Heat Press Machine">Hot Fix &amp; Sliding</button>
+        <button class="filter-btn" data-category="Logo Heat Press">Logo Press</button>
+        <button class="filter-btn" data-category="T-Shirt Embossing">Embossing</button>
+      </div>
+
+      <!-- 3D Carousel Stage -->
+      <div class="stage-wrapper" id="stage">
+        <button class="nav-btn prev-btn" id="prevBtn" aria-label="Previous Machine">&#10094;</button>
+        <div class="carousel-3d" id="carousel"></div>
+        <button class="nav-btn next-btn" id="nextBtn" aria-label="Next Machine">&#10095;</button>
+      </div>
+
+      <!-- Dynamic Machine Details & Price Card -->
+      <div class="details-panel" id="detailsPanel">
+        <div class="machine-info">
+          <span class="badge" id="machineCategory">Category</span>
+          <h3 id="machineName">Loading Machines...</h3>
+          <div class="machine-price" id="machinePrice"></div>
+          <p class="machine-specs" id="machineSpecs"></p>
+        </div>
+        <div class="action-buttons">
+          <a id="whatsappBtn" class="btn-primary" href="#" target="_blank">WhatsApp Inquiry &#8599;</a>
+          <a href="tel:+918108209032" class="btn-outline-light">Call +91 81082 09032</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 / About M S Enterprises & Company Fact Sheet -->
+  <section class="section-dark" id="about">
+    <div class="container about-grid">
+      <div class="about-story">
+        <span class="eyebrow light">02 / ABOUT M S ENTERPRISES</span>
+        <h2>Built for reliable garment manufacturing.</h2>
+        <p>
+          Established in 2025 in Mumbai, Maharashtra, <strong>M S Enterprises</strong> is a dedicated manufacturer of
+          Sublimation Heat Press Machines, T-Shirt Heat Transfer Presses, Jumbo Fusing Machines, and Pneumatic T-Shirt
+          Embossing Machines.
+        </p>
+        <p>
+          We direct all our manufacturing activities toward meeting customer expectations with durable, high-precision
+          machinery backed by moral business policies and complete transparency in every transaction.
+        </p>
+        <p class="ceo-note">
+          Under the leadership and continual direction of <strong>Mr. Hrishikesh Jitendra Singh (CEO)</strong>, M S
+          Enterprises has achieved rapid growth across India's garment and textile printing industry.
+        </p>
+
+        <!-- Infrastructure Highlights -->
+        <div class="infra-pills">
+          <div class="infra-item">
+            <strong>Manufacturing Unit</strong>
+            <span>In-house fabrication &amp; assembly in Mumbai</span>
+          </div>
+          <div class="infra-item">
+            <strong>Infrastructural Set-Up</strong>
+            <span>Quality-tested heating platens &amp; pneumatic controls</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Official Fact Sheet Card -->
+      <div class="fact-sheet-card">
+        <div class="fact-sheet-header">
+          <span class="eyebrow light">COMPANY FACT SHEET</span>
+          <h3>Business &amp; Compliance Profile</h3>
+        </div>
+        <dl class="fact-list">
+          <div class="fact-row">
+            <dt>Company CEO</dt>
+            <dd>Hrishikesh Jitendra Singh</dd>
+          </div>
+          <div class="fact-row">
+            <dt>Nature of Business</dt>
+            <dd>Manufacturer (Factory / Manufacturing)</dd>
+          </div>
+          <div class="fact-row">
+            <dt>Legal Status</dt>
+            <dd>Proprietorship</dd>
+          </div>
+          <div class="fact-row">
+            <dt>Registered Address</dt>
+            <dd>Mumbai, Maharashtra, India</dd>
+          </div>
+          <div class="fact-row">
+            <dt>GST Registration</dt>
+            <dd>27IWMPS7041K1ZO (Reg. 2025)</dd>
+          </div>
+          <div class="fact-row">
+            <dt>Team Strength</dt>
+            <dd>11 to 25 People</dd>
+          </div>
+          <div class="fact-row">
+            <dt>Payment Modes</dt>
+            <dd>Bank Transfer, Cheque, Online</dd>
+          </div>
+          <div class="fact-row">
+            <dt>Shipment Mode</dt>
+            <dd>By Road (Pan-India Dispatch)</dd>
+          </div>
+          <div class="fact-row">
+            <dt>HSN Codes</dt>
+            <dd>8443, 845130, 84513090, 84198990</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 / Why Us -->
+  <section class="section-light" id="why-us">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow dark">03 / WHY CHOOSE M S ENTERPRISES</span>
+          <h2>Engineered for precision, backed by integrity.</h2>
+        </div>
+        <p class="section-desc">
+          Why garment factories, print shops, and textile units partner with us.
+        </p>
+      </div>
+
+      <div class="why-grid">
+        <div class="why-card">
+          <span class="why-num">01</span>
+          <h3>Ethical Business Practices</h3>
+          <p>
+            Transparency, honesty, and professional integrity form the foundation of all our business operations,
+            helping us build long-term customer relationships.
+          </p>
+        </div>
+
+        <div class="why-card">
+          <span class="why-num">02</span>
+          <h3>Focus on Innovation</h3>
+          <p>
+            We continuously work toward improving our product range by incorporating modern digital temperature
+            controls, pneumatic systems, and industry advancements.
+          </p>
+        </div>
+
+        <div class="why-card">
+          <span class="why-num">03</span>
+          <h3>Strong Customer Satisfaction Record</h3>
+          <p>
+            Our commitment to build quality, responsive service, and machine reliability has earned us a 5.0-star rating
+            and the trust of a growing customer base.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 / Buying Guide -->
+  <section class="section-dark" id="buying-guide">
+    <div class="container guide-grid">
+      <div class="guide-image-wrap">
+        <img src="/public/images/MSworkshop.png" alt="Garment Production Workshop" />
+      </div>
+
+      <div class="guide-content">
+        <span class="eyebrow light">04 / BUYING GUIDE</span>
+        <h2>Find the right press for your process.</h2>
+        <p class="guide-subtext">
+          The right machine depends on the decoration or finishing method, the fabric, and the size of the area you need
+          to press.
+        </p>
+
+        <div class="guide-steps">
+          <div class="step-card">
+            <span class="step-num">01</span>
+            <div>
+              <h4>Print and transfer</h4>
+              <p>Heat press equipment for DTF/vinyl transfers, rhinestone hot fix, and sublimation prints</p>
+            </div>
+          </div>
+
+          <div class="step-card">
+            <span class="step-num">02</span>
+            <div>
+              <h4>Fuse fabric layers</h4>
+              <p>Jumbo fusing equipment for bonding fusible interlinings and large-format panels</p>
+            </div>
+          </div>
+
+          <div class="step-card">
+            <span class="step-num">03</span>
+            <div>
+              <h4>Add texture</h4>
+              <p>Pneumatic embossing for crisp 3D raised patterns on compatible garment fabrics</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 / Machine Inquiries Callout -->
+  <section class="inquiry-banner" id="inquiries">
+    <div class="container inquiry-flex">
+      <div>
+        <span class="eyebrow dark">05 / MACHINE INQUIRIES</span>
+        <h2>Tell us what you make.</h2>
+        <p>Share your application, fabric, and required platen size to request a direct factory quote.</p>
+      </div>
+      <div class="inquiry-cta-group">
+        <a href="https://wa.me/918108209032?text=Hello%20M%20S%20Enterprises%2C%20I%20would%20like%20to%20request%20a%20quote%20for%20a%20garment%20machine."
+          target="_blank" class="btn-primary large-cta">
+          WhatsApp Quote &#8599;
+        </a>
+        <a href="tel:+918108209032" class="btn-outline-light large-cta">
+          Call +91 81082 09032
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" id="contact">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <h3>M S Enterprises</h3>
+        <p>Garment machinery manufacturer</p>
+        <span class="gst-tag">CEO: Hrishikesh Jitendra Singh</span>
+        <span class="gst-tag">GST: 27IWMPS7041K1ZO</span>
+        <span class="gst-tag">HSN: 8443 | 845130 | 84513090 | 84198990</span>
+      </div>
+
+      <div class="footer-col">
+        <h4>MACHINES</h4>
+        <a href="#machines" data-footer-cat="Heat Press Machine">Heat press &amp; hot fix machines</a>
+        <a href="#machines" data-footer-cat="Jumbo Fusing Machine">Jumbo fusing machines</a>
+        <a href="#machines" data-footer-cat="T-Shirt Embossing">Pneumatic embossing</a>
+        <a href="#machines" data-footer-cat="Logo Heat Press">Manual logo press</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>COMPANY</h4>
+        <a href="#about">About M S Enterprises</a>
+        <a href="#about">Company Fact Sheet</a>
+        <a href="#why-us">Why Choose Us</a>
+        <a href="#buying-guide">Buying Guide</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>CONTACT</h4>
+        <a href="https://wa.me/918108209032" target="_blank">WhatsApp Inquiry &#8599;</a>
+        <a href="tel:+918108209032">+91 81082 09032</a>
+        <span>Mumbai, Maharashtra, India</span>
+        <span>Dispatch: By Road | Bank / Online</span>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>&copy; 2025–2026 M S Enterprises. All rights reserved.</span>
+      <span>Mumbai, Maharashtra | GST: 27IWMPS7041K1ZO</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

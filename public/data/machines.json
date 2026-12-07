@@ -1,0 +1,110 @@
+[
+  {
+    "MachineID": 1,
+    "Category": "Sublimation Heat Press",
+    "MachineName": "16x20 Inch Sublimation Heat Press Machine",
+    "Price": "₹59,500",
+    "Specs": "Platen Size: 16x20 inch | Digital Temp & Timer Controller | Even Heat Distribution | 220V Single Phase",
+    "ImagePath": "images/sublimation-16x20.png",
+    "IsActive": true
+  },
+  {
+    "MachineID": 2,
+    "Category": "Sublimation Heat Press",
+    "MachineName": "16x24 Inch Sublimation Heat Press Machine",
+    "Price": "₹59,500",
+    "Specs": "Platen Size: 16x24 inch | Industrial Sublimation Transfer | Adjustable Pressure | Heavy Duty Frame",
+    "ImagePath": "images/sublimation-16x24.png",
+    "IsActive": true
+  },
+  {
+    "MachineID": 3,
+    "Category": "T-Shirt Heat Press",
+    "MachineName": "16x20 Inch Automatic T-Shirt Heat Press Machine",
+    "Price": "₹59,500",
+    "Specs": "Platen Size: 16x20 inch | Auto-Open Pneumatic/Motorized Operation | Dual Digital Controller | Garment Printing",
+    "ImagePath": "images/tshirt-auto-16x20.png",
+    "IsActive": true
+  },
+  {
+    "MachineID": 4,
+    "Category": "T-Shirt Heat Press",
+    "MachineName": "16x20 Inch Semi Automatic T-Shirt Heat Press Machine",
+    "Price": "₹49,500",
+    "Specs": "Platen Size: 16x20 inch | Magnetic Auto-Release Clamshell | Digital Timer & Temp Display | Heavy Duty",
+    "ImagePath": "images/tshirt-semi-16x20.png",
+    "IsActive": true
+  },
+  {
+    "MachineID": 5,
+    "Category": "Jumbo Fusing Machine",
+    "MachineName": "Sublimation Jumbo Fusing Machine",
+    "Price": "₹3,50,000",
+    "Specs": "Large Format Industrial Platen | Heavy Hydraulic/Pneumatic Pressure | Roll-to-Roll & Cut-Piece Sublimation",
+    "ImagePath": "images/jumbo-sublimation.png",
+    "IsActive": true
+  },
+  {
+    "MachineID": 6,
+    "Category": "Jumbo Fusing Machine",
+    "MachineName": "T-Shirt Jumbo Fusing Machine",
+    "Price": "₹3,50,000",
+    "Specs": "Large Format Industrial Fusing Bed | Heavy-Duty Heating Elements | High-Volume Garment & Interlining Fusing",
+    "ImagePath": "images/jumbo-fusing.png",
+    "IsActive": true
+  },
+  {
+    "MachineID": 7,
+    "Category": "Heat Press Machine",
+    "MachineName": "16x24 Inch Diamond Hot Fix Heat Press Machine",
+    "Price": "₹95,000",
+    "Specs": "Platen Size: 16x24 inch | Specialized for Rhinestone & Diamond Hot Fix | High Uniform Pressure",
+    "ImagePath": "images/diamond-hotfix-16x24.png",
+    "IsActive": true
+  },
+  {
+    "MachineID": 8,
+    "Category": "Heat Press Machine",
+    "MachineName": "16x20 Inch Sliding Type Heat Press Machine",
+    "Price": "₹85,000",
+    "Specs": "Platen Size: 16x20 inch | Smooth Pull-Out Sliding Bed | Safe & Fast Garment Placement",
+    "ImagePath": "images/sliding-press.png",
+    "IsActive": true
+  },
+  {
+    "MachineID": 9,
+    "Category": "Heat Press Machine",
+    "MachineName": "Automatic Double Bed Heat Press Machine",
+    "Price": "₹95,000",
+    "Specs": "Dual Working Beds | Automatic Pressing Cycle | High-Speed Continuous Factory Production",
+    "ImagePath": "images/auto-double-bed.png",
+    "IsActive": true
+  },
+  {
+    "MachineID": 10,
+    "Category": "Heat Press Machine",
+    "MachineName": "Diamond Heat Transfer Fusing Machine",
+    "Price": "₹1,10,000",
+    "Specs": "Heavy-Duty Fusing & Hot Fix Transfer | Precision Temperature Control | Industrial Grade Build",
+    "ImagePath": "images/diamond-fusing.png",
+    "IsActive": true
+  },
+  {
+    "MachineID": 11,
+    "Category": "Logo Heat Press",
+    "MachineName": "Manual Logo Heat Press Machine",
+    "Price": "₹19,500",
+    "Specs": "Compact Platen for Chest Logos, Neck Labels & Pockets | Manual Clamshell | Digital Temp & Timer",
+    "ImagePath": "images/manual-logo-press.png",
+    "IsActive": true
+  },
+  {
+    "MachineID": 12,
+    "Category": "T-Shirt Embossing",
+    "MachineName": "Pneumatic T-Shirt Embossing Machine",
+    "Price": "₹55,000",
+    "Specs": "Pneumatic High-Pressure 3D Fabric Embossing | Precision Mold Heating | Requires Air Compressor",
+    "ImagePath": "images/pneumatic-embossing.png",
+    "IsActive": true
+  }
+]
