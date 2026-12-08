@@ -1,27 +1,32 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>M S Enterprises | Garment Machinery &amp; T-Shirt Printing Machines</title>
   <link rel="stylesheet" href="style.css" />
 </head>
-
 <body>
 
-  <!-- Full-Screen Welcome Entry Overlay -->
+  <!-- Full-Screen Welcome Entry Overlay with Auto-Sliding Backgrounds -->
   <div class="welcome-overlay" id="welcomeOverlay">
+    <div class="welcome-bg-slides" id="welcomeBgSlides">
+      <div class="welcome-bg-slide active" style="background-image: url('images/msFusingOffice.png');"></div>
+      <div class="welcome-bg-slide" style="background-image: url('images/MSworkshop.png');"></div>
+      <div class="welcome-bg-slide" style="background-image: url('images/MSworkshop2.png');"></div>
+    </div>
+    <div class="welcome-tint"></div>
     <div class="welcome-grid-bg"></div>
+
     <div class="welcome-card">
       <div class="welcome-brand">
         <img src="images/msFusingLogo.png" alt="MS Logo" />
         <span>Enterprises</span>
       </div>
 
-      <span class="welcome-eyebrow">WELCOME TO OUR OFFICE &nbsp;/&nbsp; MUMBAI, INDIA</span>
+      <span class="welcome-eyebrow" id="welcomeEyebrow">01 / WELCOME TO OUR OFFICE &nbsp;/&nbsp; MUMBAI, INDIA</span>
 
-      <h1>Inside the heart of MS Enterprises.<br />Our workspace is your success.</h1>
+      <h1>Inside the heart of M S Enterprises.<br />Our workspace is your success.</h1>
 
       <p class="welcome-desc">
         A dedicated team and factory-level precision, engineering quality heat presses, fusing machines, and pneumatic embossing solutions.
@@ -36,10 +41,11 @@
         <button type="button" class="btn-primary welcome-enter-btn" id="enterSiteBtn">
           Enter Website &nbsp;&#8594;
         </button>
-        <span class="welcome-subnote">13 <span class="star-gold">Active</span> machines available</span>
+        <span class="welcome-subnote">13 active machines available</span>
       </div>
     </div>
   </div>
+
   <!-- Top Navigation -->
   <header class="navbar">
     <div class="nav-container">
@@ -47,14 +53,19 @@
         <img src="images/msFusingLogo.png" alt="MS Logo" />
         <span>Enterprises</span>
       </a>
-      <nav class="nav-links">
+
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">&#9776;</button>
+
+      <nav class="nav-links" id="navLinks">
         <a href="#machines">Machines</a>
         <a href="#about">About &amp; Fact Sheet</a>
         <a href="#why-us">Why Us</a>
         <a href="#buying-guide">Buying Guide</a>
         <a href="#contact">Contact</a>
+        <a href="#inquiries" class="btn-primary nav-cta mobile-only-cta">Request a quote</a>
       </nav>
-      <a href="#inquiries" class="btn-primary nav-cta">Request a quote</a>
+
+      <a href="#inquiries" class="btn-primary nav-cta desktop-only-cta">Request a quote</a>
     </div>
   </header>
 
@@ -65,8 +76,7 @@
         <span class="eyebrow light">GARMENT MACHINERY MANUFACTURER &nbsp;/&nbsp; MUMBAI, INDIA</span>
         <h1>Machines for<br />T-shirt production.</h1>
         <p class="hero-subtext">
-          Industrial heat presses, jumbo fusing machines, and pneumatic embossing equipment engineered for garment
-          printing and textile finishing.
+          Industrial heat presses, jumbo fusing machines, and pneumatic embossing equipment engineered for garment printing and textile finishing.
         </p>
         <div class="hero-actions">
           <a href="#machines" class="btn-primary">Explore machines</a>
@@ -105,7 +115,7 @@
     </div>
   </section>
 
-  <!-- 01 / Machine Range (Interactive 3D Carousel + SQL Database) -->
+  <!-- 01 / Machine Range (Interactive 3D Carousel + JSON/SQL Data) -->
   <section class="section-light" id="machines">
     <div class="container">
       <div class="section-header">
@@ -145,8 +155,16 @@
           <p class="machine-specs" id="machineSpecs"></p>
         </div>
         <div class="action-buttons">
-          <a id="whatsappBtn" class="btn-primary" href="#" target="_blank">WhatsApp Inquiry &#8599;</a>
-          <a href="tel:+918108209032" class="btn-outline-light">Call +91 81082 09032</a>
+          <a id="whatsappOwnerBtn" class="btn-primary" href="#" target="_blank">
+            WhatsApp Owner (+91 93227 91797) &#8599;
+          </a>
+          <a id="whatsappCeoBtn" class="btn-primary" href="#" target="_blank">
+            WhatsApp CEO (+91 81082 09032) &#8599;
+          </a>
+          <div class="call-row">
+            <a href="tel:+919322791797" class="btn-outline-light">Call +91 93227 91797</a>
+            <a href="tel:+918108209032" class="btn-outline-light">Call +91 81082 09032</a>
+          </div>
         </div>
       </div>
     </div>
@@ -159,17 +177,13 @@
         <span class="eyebrow light">02 / ABOUT M S ENTERPRISES</span>
         <h2>Built for reliable garment manufacturing.</h2>
         <p>
-          Established in 2025 in Mumbai, Maharashtra, <strong>M S Enterprises</strong> is a dedicated manufacturer of
-          Sublimation Heat Press Machines, T-Shirt Heat Transfer Presses, Jumbo Fusing Machines, and Pneumatic T-Shirt
-          Embossing Machines.
+          Founded and owned by <strong>Mr. Jitendra Jaipan Singh</strong> in Mumbai, Maharashtra, <strong>M S Enterprises</strong> is a dedicated manufacturer of Sublimation Heat Press Machines, T-Shirt Heat Transfer Presses, Jumbo Fusing Machines, and Pneumatic T-Shirt Embossing Machines.
         </p>
         <p>
-          We direct all our manufacturing activities toward meeting customer expectations with durable, high-precision
-          machinery backed by moral business policies and complete transparency in every transaction.
+          We direct all our manufacturing activities toward meeting customer expectations with durable, high-precision machinery backed by moral business policies and complete transparency in every transaction.
         </p>
         <p class="ceo-note">
-          Under the leadership and continual direction of <strong>Mr. Hrishikesh Jitendra Singh (CEO)</strong>, M S
-          Enterprises has achieved rapid growth across India's garment and textile printing industry.
+          Under the ownership of <strong>Mr. Jitendra Jaipan Singh</strong> and the continual leadership of <strong>Mr. Hrishikesh Jitendra Singh (CEO)</strong>, M S Enterprises has achieved rapid growth across India's garment and textile printing industry.
         </p>
 
         <!-- Infrastructure Highlights -->
@@ -193,8 +207,16 @@
         </div>
         <dl class="fact-list">
           <div class="fact-row">
+            <dt>Owner / Proprietor</dt>
+            <dd>Mr. Jitendra Jaipan Singh</dd>
+          </div>
+          <div class="fact-row">
             <dt>Company CEO</dt>
-            <dd>Hrishikesh Jitendra Singh</dd>
+            <dd>Mr. Hrishikesh Jitendra Singh</dd>
+          </div>
+          <div class="fact-row">
+            <dt>Direct Contact</dt>
+            <dd>+91 93227 91797 / +91 81082 09032</dd>
           </div>
           <div class="fact-row">
             <dt>Nature of Business</dt>
@@ -251,8 +273,7 @@
           <span class="why-num">01</span>
           <h3>Ethical Business Practices</h3>
           <p>
-            Transparency, honesty, and professional integrity form the foundation of all our business operations,
-            helping us build long-term customer relationships.
+            Transparency, honesty, and professional integrity form the foundation of all our business operations, helping us build long-term customer relationships.
           </p>
         </div>
 
@@ -260,8 +281,7 @@
           <span class="why-num">02</span>
           <h3>Focus on Innovation</h3>
           <p>
-            We continuously work toward improving our product range by incorporating modern digital temperature
-            controls, pneumatic systems, and industry advancements.
+            We continuously work toward improving our product range by incorporating modern digital temperature controls, pneumatic systems, and industry advancements.
           </p>
         </div>
 
@@ -269,8 +289,7 @@
           <span class="why-num">03</span>
           <h3>Strong Customer Satisfaction Record</h3>
           <p>
-            Our commitment to build quality, responsive service, and machine reliability has earned us a 5.0-star rating
-            and the trust of a growing customer base.
+            Our commitment to build quality, responsive service, and machine reliability has earned us a 5.0-star rating and the trust of a growing customer base.
           </p>
         </div>
       </div>
@@ -280,16 +299,19 @@
   <!-- 04 / Buying Guide -->
   <section class="section-dark" id="buying-guide">
     <div class="container guide-grid">
-      <div class="guide-image-wrap">
-        <img src="/public/images/MSworkshop.png" alt="Garment Production Workshop" />
+      <div class="guide-image-wrap" id="guideSlideshow">
+        <div class="guide-slide active" style="background-image: url('images/MSworkshop.png');"></div>
+        <div class="guide-slide" style="background-image: url('images/MSworkshop2.png');"></div>
+        <div class="guide-image-badge">
+          <span id="guideSlideLabel">01 / PRODUCTION WORKSHOP</span>
+        </div>
       </div>
 
       <div class="guide-content">
         <span class="eyebrow light">04 / BUYING GUIDE</span>
         <h2>Find the right press for your process.</h2>
         <p class="guide-subtext">
-          The right machine depends on the decoration or finishing method, the fabric, and the size of the area you need
-          to press.
+          The right machine depends on the decoration or finishing method, the fabric, and the size of the area you need to press.
         </p>
 
         <div class="guide-steps">
@@ -327,12 +349,25 @@
       <div>
         <span class="eyebrow dark">05 / MACHINE INQUIRIES</span>
         <h2>Tell us what you make.</h2>
-        <p>Share your application, fabric, and required platen size to request a direct factory quote.</p>
+        <p>Share your application, fabric, and required platen size directly with Owner Mr. Jitendra Jaipan Singh or CEO Mr. Hrishikesh Jitendra Singh.</p>
       </div>
       <div class="inquiry-cta-group">
-        <a href="https://wa.me/918108209032?text=Hello%20M%20S%20Enterprises%2C%20I%20would%20like%20to%20request%20a%20quote%20for%20a%20garment%20machine."
-          target="_blank" class="btn-primary large-cta">
-          WhatsApp Quote &#8599;
+        <a
+          href="https://wa.me/919322791797?text=Hello%20M%20S%20Enterprises%2C%20I%20would%20like%20to%20request%20a%20quote%20for%20a%20garment%20machine."
+          target="_blank"
+          class="btn-primary large-cta"
+        >
+          WhatsApp Owner &#8599;
+        </a>
+        <a
+          href="https://wa.me/918108209032?text=Hello%20M%20S%20Enterprises%2C%20I%20would%20like%20to%20request%20a%20quote%20for%20a%20garment%20machine."
+          target="_blank"
+          class="btn-primary large-cta"
+        >
+          WhatsApp CEO &#8599;
+        </a>
+        <a href="tel:+919322791797" class="btn-outline-light large-cta">
+          Call +91 93227 91797
         </a>
         <a href="tel:+918108209032" class="btn-outline-light large-cta">
           Call +91 81082 09032
@@ -347,7 +382,8 @@
       <div class="footer-brand">
         <h3>M S Enterprises</h3>
         <p>Garment machinery manufacturer</p>
-        <span class="gst-tag">CEO: Hrishikesh Jitendra Singh</span>
+        <span class="gst-tag">Owner: Mr. Jitendra Jaipan Singh</span>
+        <span class="gst-tag">CEO: Mr. Hrishikesh Jitendra Singh</span>
         <span class="gst-tag">GST: 27IWMPS7041K1ZO</span>
         <span class="gst-tag">HSN: 8443 | 845130 | 84513090 | 84198990</span>
       </div>
@@ -370,20 +406,25 @@
 
       <div class="footer-col">
         <h4>CONTACT</h4>
-        <a href="https://wa.me/918108209032" target="_blank">WhatsApp Inquiry &#8599;</a>
-        <a href="tel:+918108209032">+91 81082 09032</a>
+        <a href="https://wa.me/919322791797?text=Hello%20M%20S%20Enterprises%2C%20I%20would%20like%20to%20inquire%20about%20your%20garment%20machines." target="_blank">
+          WhatsApp Owner (+91 93227 91797) &#8599;
+        </a>
+        <a href="https://wa.me/918108209032?text=Hello%20M%20S%20Enterprises%2C%20I%20would%20like%20to%20inquire%20about%20your%20garment%20machines." target="_blank">
+          WhatsApp CEO (+91 81082 09032) &#8599;
+        </a>
+        <a href="tel:+919322791797">Call +91 93227 91797 (Owner)</a>
+        <a href="tel:+918108209032">Call +91 81082 09032 (CEO)</a>
         <span>Mumbai, Maharashtra, India</span>
         <span>Dispatch: By Road | Bank / Online</span>
       </div>
     </div>
 
     <div class="container footer-bottom">
-      <span>&copy; 2025–2026 M S Enterprises. All rights reserved.</span>
+      <span>&copy; 2025–2026 M S Enterprises. Owned by Mr. Jitendra Jaipan Singh. All rights reserved.</span>
       <span>Mumbai, Maharashtra | GST: 27IWMPS7041K1ZO</span>
     </div>
   </footer>
 
   <script src="script.js"></script>
 </body>
-
 </html>

@@ -37,6 +37,7 @@ function applyCategoryFilter(cat) {
 }
 
 function renderCarousel() {
+  if (!carousel) return;
   carousel.innerHTML = "";
   currentIndex = 0;
 
@@ -97,7 +98,7 @@ function updateSlides() {
     }
   });
 
-  // Update Details & Price Card
+  // Update Details & Price Card + Both WhatsApp Links
   detailsPanel.classList.add("updating");
   setTimeout(() => {
     const m = filteredMachines[currentIndex];
@@ -109,7 +110,11 @@ function updateSlides() {
     const msg = encodeURIComponent(
       `Hello M S Enterprises, I want details and a quote for: ${m.MachineName} (${m.Price}).`
     );
-    document.getElementById("whatsappBtn").href = `https://wa.me/918108209032?text=${msg}`;
+    const ownerBtn = document.getElementById("whatsappOwnerBtn");
+    const ceoBtn = document.getElementById("whatsappCeoBtn");
+
+    if (ownerBtn) ownerBtn.href = `https://wa.me/919322791797?text=${msg}`;
+    if (ceoBtn) ceoBtn.href = `https://wa.me/918108209032?text=${msg}`;
 
     detailsPanel.classList.remove("updating");
   }, 150);
@@ -122,16 +127,18 @@ function changeSlide(step) {
 }
 
 // Button & Touch Controls
-document.getElementById("prevBtn").addEventListener("click", () => changeSlide(-1));
-document.getElementById("nextBtn").addEventListener("click", () => changeSlide(1));
+document.getElementById("prevBtn")?.addEventListener("click", () => changeSlide(-1));
+document.getElementById("nextBtn")?.addEventListener("click", () => changeSlide(1));
 
 let touchStartX = 0;
 const stage = document.getElementById("stage");
-stage.addEventListener("touchstart", (e) => (touchStartX = e.changedTouches[0].screenX));
-stage.addEventListener("touchend", (e) => {
-  const diff = e.changedTouches[0].screenX - touchStartX;
-  if (Math.abs(diff) > 40) changeSlide(diff < 0 ? 1 : -1);
-});
+if (stage) {
+  stage.addEventListener("touchstart", (e) => (touchStartX = e.changedTouches[0].screenX), { passive: true });
+  stage.addEventListener("touchend", (e) => {
+    const diff = e.changedTouches[0].screenX - touchStartX;
+    if (Math.abs(diff) > 40) changeSlide(diff < 0 ? 1 : -1);
+  }, { passive: true });
+}
 
 // Category Filter Buttons
 document.querySelectorAll(".filter-btn").forEach((btn) => {
@@ -143,10 +150,26 @@ document.querySelectorAll("[data-filter], [data-footer-cat]").forEach((el) => {
   el.addEventListener("click", () => {
     const cat = el.dataset.filter || el.dataset.footerCat;
     applyCategoryFilter(cat);
-    document.getElementById("machines").scrollIntoView({ behavior: "smooth" });
+    document.getElementById("machines")?.scrollIntoView({ behavior: "smooth" });
   });
 });
 
+// Mobile Navigation Toggle
+function initMobileMenu() {
+  const menuBtn = document.getElementById("mobileMenuBtn");
+  const navLinks = document.getElementById("navLinks");
+  if (!menuBtn || !navLinks) return;
+
+  menuBtn.addEventListener("click", () => {
+    navLinks.classList.toggle("open");
+  });
+
+  navLinks.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => navLinks.classList.remove("open"));
+  });
+}
+
+// Hero Machine Showcase Auto-Slide
 let heroIndex = 0;
 let heroInterval = null;
 
@@ -190,22 +213,49 @@ function initHeroAutoSlide(machines) {
   heroCard.addEventListener("mouseenter", () => clearInterval(heroInterval));
   heroCard.addEventListener("mouseleave", startTimer);
   heroCard.addEventListener("click", () => {
-    alert(`${machines[heroIndex].MachineName}.\nFor More Details, Please Check The Machines Section Below.`);
+    const targetMachine = machines[heroIndex];
+    applyCategoryFilter("All");
+    const matchIdx = filteredMachines.findIndex((m) => m.MachineName === targetMachine.MachineName);
+    if (matchIdx !== -1) {
+      currentIndex = matchIdx;
+      updateSlides();
+    }
+    document.getElementById("machines")?.scrollIntoView({ behavior: "smooth" });
   });
 }
 
+// Welcome Screen + Auto-Sliding Office & Workshop Backgrounds
 function initWelcomeScreen() {
-  const overlay =
-    document.getElementById("welcomeOverlay") ||
-    document.getElementById("welcomePage");
-  const enterBtn =
-    document.getElementById("enterSiteBtn") ||
-    document.getElementById("enterBtn");
+  const overlay = document.getElementById("welcomeOverlay");
+  const enterBtn = document.getElementById("enterSiteBtn");
+  const slides = document.querySelectorAll(".welcome-bg-slide");
+  const eyebrow = document.getElementById("welcomeEyebrow");
 
   if (!overlay || !enterBtn) return;
 
+  const slideLabels = [
+    "01 / WELCOME TO OUR OFFICE  /  MUMBAI, INDIA",
+    "02 / INSIDE OUR WORKSHOP  /  MUMBAI, INDIA",
+    "03 / PRECISION ASSEMBLY FLOOR  /  MUMBAI, INDIA"
+  ];
+
+  let bgIndex = 0;
+  let bgInterval = null;
+
+  if (slides.length > 1) {
+    bgInterval = setInterval(() => {
+      slides[bgIndex].classList.remove("active");
+      bgIndex = (bgIndex + 1) % slides.length;
+      slides[bgIndex].classList.add("active");
+      if (eyebrow && slideLabels[bgIndex]) {
+        eyebrow.textContent = slideLabels[bgIndex];
+      }
+    }, 3000);
+  }
+
   // Skip if already entered in this browser tab session
   if (sessionStorage.getItem("msEntered") === "true") {
+    if (bgInterval) clearInterval(bgInterval);
     overlay.remove();
     document.body.classList.remove("welcome-locked");
     document.body.classList.add("site-revealed");
@@ -218,16 +268,23 @@ function initWelcomeScreen() {
   const openWebsite = () => {
     if (isOpening) return;
     isOpening = true;
+    if (bgInterval) clearInterval(bgInterval);
 
-    overlay.style.pointerEvents = "none";
-    overlay.classList.add("hide");
-    document.body.classList.add("site-revealed");
+    requestAnimationFrame(() => {
+      overlay.classList.add("hide");
+      document.body.classList.add("site-revealed");
+    });
+
     sessionStorage.setItem("msEntered", "true");
 
-    setTimeout(() => {
+    const finishTransition = (e) => {
+      if (e && e.target !== overlay) return;
       document.body.classList.remove("welcome-locked");
       if (overlay.parentNode) overlay.remove();
-    }, 850);
+    };
+
+    overlay.addEventListener("transitionend", finishTransition, { once: true });
+    setTimeout(finishTransition, 950);
   };
 
   enterBtn.addEventListener("click", openWebsite);
@@ -239,12 +296,51 @@ function initWelcomeScreen() {
   });
 }
 
+function initBuyingGuideSlideshow() {
+  const container = document.getElementById("guideSlideshow");
+  const slides = document.querySelectorAll(".guide-slide");
+  const label = document.getElementById("guideSlideLabel");
+  if (!container || slides.length < 2) return;
+
+  const captions = [
+    "01 / PRODUCTION WORKSHOP",
+    "02 / PRECISION ASSEMBLY FLOOR"
+  ];
+
+  let idx = 0;
+  let timer = null;
+
+  const nextSlide = () => {
+    slides[idx].classList.remove("active");
+    idx = (idx + 1) % slides.length;
+    slides[idx].classList.add("active");
+    if (label && captions[idx]) {
+      label.textContent = captions[idx];
+    }
+  };
+
+  const start = () => {
+    if (timer) clearInterval(timer);
+    timer = setInterval(nextSlide, 3000);
+  };
+
+  start();
+
+  container.addEventListener("mouseenter", () => clearInterval(timer));
+  container.addEventListener("mouseleave", start);
+}
+
+// 2. CALL initBuyingGuideSlideshow() INSIDE BOTH BRANCHES BELOW
 if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", () => {
     initWelcomeScreen();
+    initMobileMenu();
+    initBuyingGuideSlideshow();
     loadMachines();
   });
 } else {
   initWelcomeScreen();
+  initMobileMenu();
+  initBuyingGuideSlideshow();
   loadMachines();
 }
