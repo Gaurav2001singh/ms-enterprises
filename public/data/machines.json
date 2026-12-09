@@ -6,6 +6,7 @@
     "Price": "₹59,500",
     "Specs": "Platen Size: 16x20 inch | Digital Temp & Timer Controller | Even Heat Distribution | 220V Single Phase",
     "ImagePath": "images/sublimation-16x20.png",
+    "VideoPath": "videos/sublimation-16x20.mp4",
     "IsActive": true
   },
   {
@@ -15,6 +16,7 @@
     "Price": "₹59,500",
     "Specs": "Platen Size: 16x24 inch | Industrial Sublimation Transfer | Adjustable Pressure | Heavy Duty Frame",
     "ImagePath": "images/sublimation-16x24.png",
+    "VideoPath": null,
     "IsActive": true
   },
   {
@@ -24,6 +26,7 @@
     "Price": "₹59,500",
     "Specs": "Platen Size: 16x20 inch | Auto-Open Pneumatic/Motorized Operation | Dual Digital Controller | Garment Printing",
     "ImagePath": "images/tshirt-auto-16x20.png",
+    "VideoPath": "videos/tshirt-auto-16x20.mp4",
     "IsActive": true
   },
   {
@@ -33,6 +36,7 @@
     "Price": "₹49,500",
     "Specs": "Platen Size: 16x20 inch | Magnetic Auto-Release Clamshell | Digital Timer & Temp Display | Heavy Duty",
     "ImagePath": "images/tshirt-semi-16x20.png",
+    "VideoPath": null,
     "IsActive": true
   },
   {
@@ -42,6 +46,7 @@
     "Price": "₹3,50,000",
     "Specs": "Large Format Industrial Platen | Heavy Hydraulic/Pneumatic Pressure | Roll-to-Roll & Cut-Piece Sublimation",
     "ImagePath": "images/jumbo-sublimation.png",
+    "VideoPath": null,
     "IsActive": true
   },
   {
@@ -51,6 +56,7 @@
     "Price": "₹3,50,000",
     "Specs": "Large Format Industrial Fusing Bed | Heavy-Duty Heating Elements | High-Volume Garment & Interlining Fusing",
     "ImagePath": "images/jumbo-fusing.png",
+    "VideoPath": null,
     "IsActive": true
   },
   {
@@ -60,6 +66,7 @@
     "Price": "₹95,000",
     "Specs": "Platen Size: 16x24 inch | Specialized for Rhinestone & Diamond Hot Fix | High Uniform Pressure",
     "ImagePath": "images/diamond-hotfix-16x24.png",
+    "VideoPath": null,
     "IsActive": true
   },
   {
@@ -69,6 +76,7 @@
     "Price": "₹85,000",
     "Specs": "Platen Size: 16x20 inch | Smooth Pull-Out Sliding Bed | Safe & Fast Garment Placement",
     "ImagePath": "images/sliding-press.png",
+    "VideoPath": null,
     "IsActive": true
   },
   {
@@ -78,6 +86,7 @@
     "Price": "₹95,000",
     "Specs": "Dual Working Beds | Automatic Pressing Cycle | High-Speed Continuous Factory Production",
     "ImagePath": "images/auto-double-bed.png",
+    "VideoPath": "videos/auto-double-bed.mp4",
     "IsActive": true
   },
   {
@@ -87,6 +96,7 @@
     "Price": "₹1,10,000",
     "Specs": "Heavy-Duty Fusing & Hot Fix Transfer | Precision Temperature Control | Industrial Grade Build",
     "ImagePath": "images/diamond-fusing.png",
+    "VideoPath": null,
     "IsActive": true
   },
   {
@@ -96,6 +106,7 @@
     "Price": "₹19,500",
     "Specs": "Compact Platen for Chest Logos, Neck Labels & Pockets | Manual Clamshell | Digital Temp & Timer",
     "ImagePath": "images/manual-logo-press.png",
+    "VideoPath": "videos/manual-logo-press.mp4",
     "IsActive": true
   },
   {
@@ -105,6 +116,7 @@
     "Price": "₹55,000",
     "Specs": "Pneumatic High-Pressure 3D Fabric Embossing | Precision Mold Heating | Requires Air Compressor",
     "ImagePath": "images/pneumatic-embossing.png",
+    "VideoPath": "videos/pneumatic-embossing.mp4",
     "IsActive": true
   }
 ]

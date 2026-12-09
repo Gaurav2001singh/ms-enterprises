@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-  <title>MS Enterprises Mumbai | T-Shirt Heat Press & Fusing Machine Manufacturer</title>
+  <title>MS Enterprises Mumbai | T-Shirt Heat Press &amp; Fusing Machine Manufacturer</title>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="title" content="MS Enterprises Mumbai | T-Shirt Heat Press & Fusing Machine Manufacturer" />
@@ -59,7 +59,7 @@
         <button type="button" class="btn-primary welcome-enter-btn" id="enterSiteBtn">
           Enter Website &nbsp;&#8594;
         </button>
-        <span class="welcome-subnote">13 active machines available</span>
+        <span class="welcome-subnote">12 active machines available</span>
       </div>
     </div>
   </div>
@@ -134,7 +134,7 @@
     </div>
   </section>
 
-  <!-- 01 / Machine Range (Interactive 3D Carousel + JSON/SQL Data) -->
+  <!-- 01 / Machine Range (Interactive 3D Carousel + JSON Data + Working Videos) -->
   <section class="section-light" id="machines">
     <div class="container">
       <div class="section-header">
@@ -165,15 +165,25 @@
         <button class="nav-btn next-btn" id="nextBtn" aria-label="Next Machine">&#10095;</button>
       </div>
 
-      <!-- Dynamic Machine Details & Price Card -->
+      <!-- Dynamic Machine Details, Inline Video Preview & Price Card -->
       <div class="details-panel" id="detailsPanel">
         <div class="machine-info">
           <span class="badge" id="machineCategory">Category</span>
           <h3 id="machineName">Loading Machines...</h3>
           <div class="machine-price" id="machinePrice"></div>
           <p class="machine-specs" id="machineSpecs"></p>
+
+          <!-- Inline Video Preview Box (Shown Automatically When Machine Has a Video) -->
+          <div class="inline-video-box" id="inlineVideoBox" style="display: none;">
+            <video id="inlineMachineVideo" controls muted loop playsinline preload="metadata"></video>
+            <span class="inline-video-caption">&#9654; Live Factory Working Demo</span>
+          </div>
         </div>
+
         <div class="action-buttons">
+          <button type="button" id="watchVideoBtn" class="btn-video" style="display: none;">
+            &#9654; Fullscreen Working Video
+          </button>
           <a id="whatsappOwnerBtn" class="btn-primary" href="#" target="_blank">
             WhatsApp Owner (+91 93227 91797) &#8599;
           </a>
@@ -449,6 +459,23 @@
       <span>Mumbai, Maharashtra | GST: 27IWMPS7041K1ZO</span>
     </div>
   </footer>
+
+  <!-- Machine Demo Video Modal -->
+  <div class="video-modal" id="videoModal" aria-hidden="true">
+    <div class="video-modal-backdrop" id="videoModalBackdrop"></div>
+    <div class="video-modal-box">
+      <div class="video-modal-header">
+        <div>
+          <span class="eyebrow light" id="videoModalCategory">MACHINE DEMO</span>
+          <h3 id="videoModalTitle">Machine Working Demo</h3>
+        </div>
+        <button type="button" class="video-close-btn" id="closeVideoModalBtn" aria-label="Close Video">&times;</button>
+      </div>
+      <div class="video-player-wrap">
+        <video id="machineVideoPlayer" controls playsinline preload="metadata"></video>
+      </div>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>

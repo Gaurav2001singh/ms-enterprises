@@ -51,7 +51,10 @@ function renderCarousel() {
   filteredMachines.forEach((machine, index) => {
     const card = document.createElement("div");
     card.className = "slide-card";
-    card.innerHTML = `<img src="${machine.ImagePath}" alt="${machine.MachineName}" />`;
+    card.innerHTML = `
+      ${machine.VideoPath ? `<span class="card-video-badge">&#9654; Demo</span>` : ""}
+      <img src="${machine.ImagePath}" alt="${machine.MachineName}" />
+    `;
 
     card.addEventListener("click", () => {
       if (index !== currentIndex) {
@@ -60,7 +63,6 @@ function renderCarousel() {
       }
     });
 
-    // 3D Tilt on Mouse Move over Active Card
     card.addEventListener("mousemove", (e) => {
       if (!card.classList.contains("active")) return;
       const rect = card.getBoundingClientRect();
@@ -98,7 +100,6 @@ function updateSlides() {
     }
   });
 
-  // Update Details & Price Card + Both WhatsApp Links
   detailsPanel.classList.add("updating");
   setTimeout(() => {
     const m = filteredMachines[currentIndex];
@@ -116,6 +117,32 @@ function updateSlides() {
     if (ownerBtn) ownerBtn.href = `https://wa.me/919322791797?text=${msg}`;
     if (ceoBtn) ceoBtn.href = `https://wa.me/918108209032?text=${msg}`;
 
+    // Inline video preview + fullscreen modal trigger
+    const inlineBox = document.getElementById("inlineVideoBox");
+    const inlineVid = document.getElementById("inlineMachineVideo");
+    const watchBtn = document.getElementById("watchVideoBtn");
+
+    if (m.VideoPath) {
+      if (inlineBox && inlineVid) {
+        inlineVid.src = m.VideoPath;
+        inlineBox.style.display = "block";
+      }
+      if (watchBtn) {
+        watchBtn.style.display = "inline-flex";
+        watchBtn.onclick = () => openMachineVideo(m);
+      }
+    } else {
+      if (inlineBox && inlineVid) {
+        inlineVid.pause();
+        inlineVid.removeAttribute("src");
+        inlineBox.style.display = "none";
+      }
+      if (watchBtn) {
+        watchBtn.style.display = "none";
+        watchBtn.onclick = null;
+      }
+    }
+
     detailsPanel.classList.remove("updating");
   }, 150);
 }
@@ -126,9 +153,44 @@ function changeSlide(step) {
   updateSlides();
 }
 
-// Button & Touch Controls
 document.getElementById("prevBtn")?.addEventListener("click", () => changeSlide(-1));
 document.getElementById("nextBtn")?.addEventListener("click", () => changeSlide(1));
+
+function openMachineVideo(machine) {
+  const modal = document.getElementById("videoModal");
+  const player = document.getElementById("machineVideoPlayer");
+  const title = document.getElementById("videoModalTitle");
+  const cat = document.getElementById("videoModalCategory");
+  const inlineVid = document.getElementById("inlineMachineVideo");
+  if (!modal || !player || !machine.VideoPath) return;
+
+  if (inlineVid) inlineVid.pause();
+  if (cat) cat.textContent = `${machine.Category.toUpperCase()} / WORKING DEMO`;
+  if (title) title.textContent = machine.MachineName;
+
+  player.src = machine.VideoPath;
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+  player.play().catch(() => {});
+}
+
+function closeMachineVideo() {
+  const modal = document.getElementById("videoModal");
+  const player = document.getElementById("machineVideoPlayer");
+  if (!modal || !player) return;
+
+  player.pause();
+  player.removeAttribute("src");
+  player.load();
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+}
+
+document.getElementById("closeVideoModalBtn")?.addEventListener("click", closeMachineVideo);
+document.getElementById("videoModalBackdrop")?.addEventListener("click", closeMachineVideo);
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeMachineVideo();
+});
 
 let touchStartX = 0;
 const stage = document.getElementById("stage");
@@ -140,12 +202,10 @@ if (stage) {
   }, { passive: true });
 }
 
-// Category Filter Buttons
 document.querySelectorAll(".filter-btn").forEach((btn) => {
   btn.addEventListener("click", () => applyCategoryFilter(btn.dataset.category));
 });
 
-// Hero Applications Strip & Footer Quick-Filter Links
 document.querySelectorAll("[data-filter], [data-footer-cat]").forEach((el) => {
   el.addEventListener("click", () => {
     const cat = el.dataset.filter || el.dataset.footerCat;
@@ -154,7 +214,6 @@ document.querySelectorAll("[data-filter], [data-footer-cat]").forEach((el) => {
   });
 });
 
-// Mobile Navigation Toggle
 function initMobileMenu() {
   const menuBtn = document.getElementById("mobileMenuBtn");
   const navLinks = document.getElementById("navLinks");
@@ -169,7 +228,6 @@ function initMobileMenu() {
   });
 }
 
-// Hero Machine Showcase Auto-Slide
 let heroIndex = 0;
 let heroInterval = null;
 
@@ -224,7 +282,6 @@ function initHeroAutoSlide(machines) {
   });
 }
 
-// Welcome Screen + Auto-Sliding Office & Workshop Backgrounds
 function initWelcomeScreen() {
   const overlay = document.getElementById("welcomeOverlay");
   const enterBtn = document.getElementById("enterSiteBtn");
@@ -253,7 +310,6 @@ function initWelcomeScreen() {
     }, 3000);
   }
 
-  // Skip if already entered in this browser tab session
   if (sessionStorage.getItem("msEntered") === "true") {
     if (bgInterval) clearInterval(bgInterval);
     overlay.remove();
@@ -330,7 +386,6 @@ function initBuyingGuideSlideshow() {
   container.addEventListener("mouseleave", start);
 }
 
-// 2. CALL initBuyingGuideSlideshow() INSIDE BOTH BRANCHES BELOW
 if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", () => {
     initWelcomeScreen();
