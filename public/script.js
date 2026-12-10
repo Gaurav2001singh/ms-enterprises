@@ -22,7 +22,7 @@ async function loadMachines() {
     console.error("Error loading machines:", err);
     document.getElementById("machineName").textContent = "Unable to load machines.";
   }
-}
+};
 
 function applyCategoryFilter(cat) {
   document.querySelectorAll(".filter-btn").forEach((b) => {
@@ -34,7 +34,7 @@ function applyCategoryFilter(cat) {
     : allMachines.filter((m) => m.Category === cat);
 
   renderCarousel();
-}
+};
 
 function renderCarousel() {
   if (!carousel) return;
@@ -52,6 +52,7 @@ function renderCarousel() {
     const card = document.createElement("div");
     card.className = "slide-card";
     card.innerHTML = `
+      <span class="card-glare"></span>
       ${machine.VideoPath ? `<span class="card-video-badge">&#9654; Demo</span>` : ""}
       <img src="${machine.ImagePath}" alt="${machine.MachineName}" />
     `;
@@ -68,11 +69,25 @@ function renderCarousel() {
       const rect = card.getBoundingClientRect();
       const x = (e.clientX - rect.left) / rect.width - 0.5;
       const y = (e.clientY - rect.top) / rect.height - 0.5;
-      card.style.transform = `translateZ(120px) rotateY(${x * 18}deg) rotateX(${-y * 18}deg)`;
+
+      card.style.transform = `translateZ(130px) rotateY(${x * 26}deg) rotateX(${-y * 22}deg)`;
+
+      const glare = card.querySelector(".card-glare");
+      if (glare) {
+        const gx = (x + 0.5) * 100;
+        const gy = (y + 0.5) * 100;
+        glare.style.background = `radial-gradient(circle at ${gx}% ${gy}%, rgba(255, 255, 255, 0.8), transparent 62%)`;
+      }
     });
 
     card.addEventListener("mouseleave", () => {
-      if (card.classList.contains("active")) card.style.transform = "";
+      if (card.classList.contains("active")) {
+        card.style.transform = "";
+        const glare = card.querySelector(".card-glare");
+        if (glare) {
+          glare.style.background = "";
+        }
+      }
     });
 
     carousel.appendChild(card);
@@ -109,7 +124,7 @@ function updateSlides() {
     document.getElementById("machineSpecs").textContent = m.Specs;
 
     const msg = encodeURIComponent(
-      `Hello M S Enterprises, I want details and a quote for: ${m.MachineName} (${m.Price}).`
+      `Hello MS Enterprises, I want details and a quote for: ${m.MachineName} (${m.Price}).`
     );
     const ownerBtn = document.getElementById("whatsappOwnerBtn");
     const ceoBtn = document.getElementById("whatsappCeoBtn");
@@ -117,7 +132,6 @@ function updateSlides() {
     if (ownerBtn) ownerBtn.href = `https://wa.me/919322791797?text=${msg}`;
     if (ceoBtn) ceoBtn.href = `https://wa.me/918108209032?text=${msg}`;
 
-    // Inline video preview + fullscreen modal trigger
     const inlineBox = document.getElementById("inlineVideoBox");
     const inlineVid = document.getElementById("inlineMachineVideo");
     const watchBtn = document.getElementById("watchVideoBtn");
@@ -145,13 +159,13 @@ function updateSlides() {
 
     detailsPanel.classList.remove("updating");
   }, 150);
-}
+};
 
 function changeSlide(step) {
   if (filteredMachines.length === 0) return;
   currentIndex = (currentIndex + step + filteredMachines.length) % filteredMachines.length;
   updateSlides();
-}
+};
 
 document.getElementById("prevBtn")?.addEventListener("click", () => changeSlide(-1));
 document.getElementById("nextBtn")?.addEventListener("click", () => changeSlide(1));
@@ -171,8 +185,8 @@ function openMachineVideo(machine) {
   player.src = machine.VideoPath;
   modal.classList.add("open");
   modal.setAttribute("aria-hidden", "false");
-  player.play().catch(() => {});
-}
+  player.play().catch(() => { });
+};
 
 function closeMachineVideo() {
   const modal = document.getElementById("videoModal");
@@ -184,7 +198,28 @@ function closeMachineVideo() {
   player.load();
   modal.classList.remove("open");
   modal.setAttribute("aria-hidden", "true");
-}
+};
+
+function initVideoVisibilityObserver() {
+  const inlineBox = document.getElementById("inlineVideoBox");
+  const inlineVid = document.getElementById("inlineMachineVideo");
+  if (!inlineBox || !inlineVid) return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting && !inlineVid.paused) {
+          inlineVid.pause();
+        }
+      });
+    },
+    {
+      threshold: 0.15
+    }
+  );
+
+  observer.observe(inlineBox);
+};
 
 document.getElementById("closeVideoModalBtn")?.addEventListener("click", closeMachineVideo);
 document.getElementById("videoModalBackdrop")?.addEventListener("click", closeMachineVideo);
@@ -226,7 +261,7 @@ function initMobileMenu() {
   navLinks.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", () => navLinks.classList.remove("open"));
   });
-}
+};
 
 let heroIndex = 0;
 let heroInterval = null;
@@ -280,7 +315,7 @@ function initHeroAutoSlide(machines) {
     }
     document.getElementById("machines")?.scrollIntoView({ behavior: "smooth" });
   });
-}
+};
 
 function initWelcomeScreen() {
   const overlay = document.getElementById("welcomeOverlay");
@@ -350,7 +385,7 @@ function initWelcomeScreen() {
       openWebsite();
     }
   });
-}
+};
 
 function initBuyingGuideSlideshow() {
   const container = document.getElementById("guideSlideshow");
@@ -384,18 +419,20 @@ function initBuyingGuideSlideshow() {
 
   container.addEventListener("mouseenter", () => clearInterval(timer));
   container.addEventListener("mouseleave", start);
-}
+};
 
 if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", () => {
     initWelcomeScreen();
     initMobileMenu();
     initBuyingGuideSlideshow();
+    initVideoVisibilityObserver();
     loadMachines();
   });
 } else {
   initWelcomeScreen();
   initMobileMenu();
   initBuyingGuideSlideshow();
+  initVideoVisibilityObserver();
   loadMachines();
 }
