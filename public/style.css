@@ -448,6 +448,23 @@ body.site-revealed .hero-media {
   color: #60a5fa;
 }
 
+.nav-links a.nav-google-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-weight: 600;
+}
+
+.nav-links a.nav-google-link:hover {
+  background: rgba(37, 99, 235, 0.18);
+  border-color: #60a5fa;
+  color: #ffffff;
+}
+
 /* Hero Section */
 .hero-section {
   background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 60%, var(--navy-850) 100%);
