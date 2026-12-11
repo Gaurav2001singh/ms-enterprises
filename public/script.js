@@ -128,9 +128,14 @@ function updateSlides() {
     );
     const ownerBtn = document.getElementById("whatsappOwnerBtn");
     const ceoBtn = document.getElementById("whatsappCeoBtn");
+    const emailBtn = document.getElementById("emailQuoteBtn");
 
     if (ownerBtn) ownerBtn.href = `https://wa.me/919322791797?text=${msg}`;
     if (ceoBtn) ceoBtn.href = `https://wa.me/918108209032?text=${msg}`;
+    if (emailBtn) {
+      const subject = encodeURIComponent(`Quote Inquiry: ${m.MachineName}`);
+      emailBtn.href = `mailto:msenterprisesog@gmail.com?subject=${subject}&body=${msg}`;
+    }
 
     const inlineBox = document.getElementById("inlineVideoBox");
     const inlineVid = document.getElementById("inlineMachineVideo");
